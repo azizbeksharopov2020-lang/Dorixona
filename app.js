@@ -87,6 +87,7 @@ function exportCsv(){
 document.querySelectorAll('.nav-link').forEach(button=>button.addEventListener('click',()=>go(button.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.go)));
 $('addMedicineTop').addEventListener('click',()=>openModal());
+$('bannerAddMedicine').addEventListener('click',()=>openModal());
 $('addMedicine').addEventListener('click',()=>openModal());
 $('cancelModal').addEventListener('click',closeModal);
 $('medicineForm').addEventListener('submit',saveMedicine);
