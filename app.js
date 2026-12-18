@@ -17,7 +17,7 @@ function render(){
  $('statTypes').textContent=medicines.length;
  $('statQuantity').textContent=medicines.reduce((sum,m)=>sum+Number(m.quantity),0);
  $('statLow').textContent=low;$('statExpiry').textContent=expiry;
- const dashboardRows=medicines.map(m=>'<tr><td><b>'+escapeHtml(m.name)+'</b></td><td>'+escapeHtml(m.category)+'</td><td>'+m.quantity+'</td><td>'+money(m.price)+'</td><td>'+m.expiry+'</td><td>'+getStatus(m)+'</td></tr>').join('');
+ const dashboardRows=medicines.map(m=>'<tr><td><img class="medicine-thumb" src="assets/medicine-product.svg" alt=""> <b>'+escapeHtml(m.name)+'</b></td><td>'+escapeHtml(m.category)+'</td><td>'+m.quantity+'</td><td>'+money(m.price)+'</td><td>'+m.expiry+'</td><td>'+getStatus(m)+'</td></tr>').join('');
  $('dashboardRows').innerHTML=dashboardRows||'<tr><td colspan="6" class="empty">Hozircha dori mavjud emas</td></tr>';
  renderMedicineTable();renderSelects();renderSales();
  $('reportCount').textContent=sales.length;
@@ -27,7 +27,7 @@ function renderMedicineTable(){
  const query=$('medicineSearch').value.trim().toLocaleLowerCase('uz');
  const filter=$('medicineFilter').value;
  const filtered=medicines.filter(m=>(m.name+' '+m.category).toLocaleLowerCase('uz').includes(query)).filter(m=>filter==='low'?m.quantity<10:filter==='expiry'?m.expiry<=soonDate():true);
- $('medicineRows').innerHTML=filtered.map(m=>'<tr><td><b>'+escapeHtml(m.name)+'</b></td><td>'+escapeHtml(m.category)+'</td><td>'+m.quantity+'</td><td>'+money(m.price)+'</td><td>'+m.expiry+'</td><td class="action-cell"><button class="light-btn edit-btn" data-edit="'+m.id+'">Tahrirlash</button> <button class="danger-btn" data-delete="'+m.id+'">O‘chirish</button></td></tr>').join('')||'<tr><td colspan="6" class="empty">Dori topilmadi</td></tr>';
+ $('medicineRows').innerHTML=filtered.map(m=>'<tr><td><img class="medicine-thumb" src="assets/medicine-product.svg" alt=""> <b>'+escapeHtml(m.name)+'</b></td><td>'+escapeHtml(m.category)+'</td><td>'+m.quantity+'</td><td>'+money(m.price)+'</td><td>'+m.expiry+'</td><td class="action-cell"><button class="light-btn edit-btn" data-edit="'+m.id+'">Tahrirlash</button> <button class="danger-btn" data-delete="'+m.id+'">O‘chirish</button></td></tr>').join('')||'<tr><td colspan="6" class="empty">Dori topilmadi</td></tr>';
 }
 function renderSelects(){
  const options=medicines.map(m=>'<option value="'+m.id+'">'+escapeHtml(m.name)+' — '+m.quantity+' dona</option>').join('');
