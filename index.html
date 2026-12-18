@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dorixona — boshqaruv tizimi</title>
+<style>
+:root{--green:#16845b;--dark:#17352b;--bg:#f4f7f5;--muted:#6b7b73;--line:#e3ebe6}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial;background:var(--bg);color:#1c2b24}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0}
+.brand{font-size:21px;font-weight:800;color:var(--green)}.brand span{color:var(--dark)}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:28px;margin:0 0 5px}.muted{color:var(--muted)}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:650;cursor:pointer}
+input,select{padding:11px;border:1px solid var(--line);border-radius:9px;background:white;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}
+.stat{font-size:27px;font-weight:800;margin-top:8px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.tools input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}.pill{background:#e8f6ef;color:#16734f;padding:5px 9px;border-radius:20px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:28px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}header{padding:14px 18px}h1{font-size:23px}th,td{padding:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✚ <span>Dorixona</span></div><div class="muted">Boshqaruv paneli · Demo</div></header>
+<main>
+<div class="top"><div><h1>Umumiy ko‘rsatkichlar</h1><div class="muted">Dorixona faoliyatini boshqarish</div></div><button id="addBtn">+ Dori qo‘shish</button></div>
+<section class="stats">
+<div class="card"><div class="muted">Jami dorilar</div><div class="stat" id="total">0</div></div>
+<div class="card"><div class="muted">Ombordagi dona</div><div class="stat" id="stock">0</div></div>
+<div class="card"><div class="muted">Kam qolgan</div><div class="stat" id="low">0</div></div>
+<div class="card"><div class="muted">Muddati yaqin</div><div class="stat" id="expiry">0</div></div>
+</section>
+<section class="panel">
+<div class="top"><strong>Dorilar ro‘yxati</strong><span class="pill">Mahalliy demo</span></div>
+<div class="tools"><input id="search" placeholder="Dori nomini qidirish..."><select id="filter"><option value="all">Barchasi</option><option value="low">Kam qolgan</option><option value="expiry">Muddati yaqin</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Dori nomi</th><th>Kategoriya</th><th>Miqdor</th><th>Narxi (so‘m)</th><th>Yaroqlilik</th><th>Holat</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<p class="muted">Eslatma: bu boshlang‘ich frontend namuna. Hozircha ma’lumotlar shu brauzerda saqlanadi; real dorixona savdosi uchun backend va xavfsizlik sozlamalari kerak.</p>
+</main>
+<script>
+const key='dorixona_demo_medicines';
+let medicines=JSON.parse(localStorage.getItem(key)||'null')||[
+{name:'Paratsetamol',category:'Og‘riq qoldiruvchi',qty:120,price:5000,expiry:'2027-08-30'},
+{name:'Vitamin C',category:'Vitamin',qty:8,price:12000,expiry:'2027-02-10'},
+{name:'Ibuprofen',category:'Yallig‘lanishga qarshi',qty:35,price:9000,expiry:'2028-01-15'}
+];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(key,JSON.stringify(medicines));render()}
+function render(){
+ const now=new Date(),soon=new Date();soon.setDate(now.getDate()+90);
+ $('total').textContent=medicines.length;$('stock').textContent=medicines.reduce((s,m)=>s+m.qty,0);
+ $('low').textContent=medicines.filter(m=>m.qty<10).length;
+ $('expiry').textContent=medicines.filter(m=>new Date(m.expiry)<=soon).length;
+ const q=$('search').value.toLowerCase(),f=$('filter').value;
+ const list=medicines.filter(m=>m.name.toLowerCase().includes(q)).filter(m=>f==='low'?m.qty<10:f==='expiry'?new Date(m.expiry)<=soon:true);
+ $('rows').innerHTML=list.length?list.map(m=>'<tr><td>'+esc(m.name)+'</td><td>'+esc(m.category)+'</td><td>'+m.qty+'</td><td>'+Number(m.price).toLocaleString('uz-UZ')+'</td><td>'+m.expiry+'</td><td>'+(m.qty<10?'<span style="color:#b45309">Kam qolgan</span>':'<span class="pill">Mavjud</span>')+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">Dori topilmadi</td></tr>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addBtn').onclick=()=>{const name=prompt('Dori nomi:');if(!name)return;const qty=Number(prompt('Miqdori (dona):','1'));if(!Number.isFinite(qty)||qty<0)return alert('Miqdor noto‘g‘ri');const price=Number(prompt('Narxi (so‘m):','0'));if(!Number.isFinite(price)||price<0)return alert('Narx noto‘g‘ri');const expiry=prompt('Yaroqlilik muddati (YYYY-MM-DD):','2027-12-31');if(!expiry||!/^\d{4}-\d{2}-\d{2}$/.test(expiry))return alert('Sanani YYYY-MM-DD shaklida kiriting');medicines.push({name,category:'Boshqa',qty,price,expiry});save()};
+$('search').oninput=render;$('filter').onchange=render;render();
+</script>
+</body></html>
