@@ -1,55 +1,105 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087f5b"><title>Dorixona | Boshqaruv tizimi</title>
-<style>
-:root{--green:#087f5b;--green2:#e8f5ef;--ink:#18352b;--muted:#718078;--line:#e3ebe6;--bg:#f5f8f6;--white:#fff;--red:#c0392b;--amber:#a76508}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font-weight:650}button.secondary{background:#eef3f0;color:var(--ink);border:1px solid var(--line)}button.danger{background:#fff0ee;color:var(--red);border:1px solid #f5d2ce}.shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;z-index:4}.logo{font-size:22px;font-weight:850;color:var(--green);padding:5px 12px 28px}.logo span{color:var(--ink)}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#53645b;text-align:left;font-weight:600}.nav button.active,.nav button:hover{background:var(--green2);color:var(--green)}.nav small{display:block;color:#9aa69f;font-weight:500;margin:22px 12px 6px}.sidefoot{position:absolute;bottom:22px;left:26px;color:var(--muted);font-size:12px}.main{margin-left:245px}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:3}.topbar strong{font-size:17px}.user{background:var(--green2);color:var(--green);padding:9px 13px;border-radius:30px;font-weight:700}.content{max-width:1250px;margin:auto;padding:30px 32px}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}h1{font-size:27px;margin:0 0 5px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.statlabel{font-size:13px;color:var(--muted)}.stat{font-size:29px;font-weight:800;margin-top:9px}.statnote{font-size:12px;color:var(--muted);margin-top:4px}.panel{margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}input,select{background:#fff;border:1px solid #dce6df;border-radius:9px;padding:11px 12px;outline-color:var(--green);min-width:0}.filters input{flex:1;min-width:180px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:690px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650;background:#fbfcfb}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--green2);color:var(--green);font-size:11px;font-weight:700}.tag.low{background:#fff4df;color:var(--amber)}.tag.exp{background:#fff0ee;color:var(--red)}.empty{text-align:center;padding:28px;color:var(--muted)}.view{display:none}.view.active{display:block}.notice{background:#fff9e9;border:1px solid #f2e4bd;color:#77520e;border-radius:12px;padding:13px 15px;margin-top:18px;font-size:13px}.modal{display:none;position:fixed;inset:0;background:#14251e88;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{background:#fff;border-radius:16px;padding:22px;width:min(460px,100%);box-shadow:0 20px 60px #0002}.dialog h2{margin:0 0 16px}.formgrid{display:grid;gap:11px}.formgrid label{font-size:12px;color:var(--muted);display:grid;gap:5px}.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}.mobilemenu{display:none}.smallbtn{padding:7px 10px;font-size:12px}
-@media(max-width:850px){.sidebar{width:210px}.main{margin-left:210px}.content{padding:22px 18px}.stats{grid-template-columns:repeat(2,1fr)}.topbar{padding:0 18px}}
-@media(max-width:620px){.sidebar{position:static;width:auto;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:4px 7px 10px}.nav{display:flex;overflow:auto}.nav small,.sidefoot{display:none}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.main{margin:0}.topbar{height:58px}.content{padding:18px 13px}h1{font-size:23px}.stats{gap:9px}.card{padding:13px}.stat{font-size:24px}.panel{padding:13px}.heading{margin-bottom:12px}}
-</style></head>
-<body><div class="shell">
-<aside class="sidebar"><div class="logo">✚ <span>Dorixona</span></div><nav class="nav">
-<small>ASOSIY</small><button class="active" data-view="dashboard">▦ &nbsp; Bosh sahifa</button><button data-view="medicines">▤ &nbsp; Dorilar</button><button data-view="sales">▣ &nbsp; Savdo</button><button data-view="stock">⇅ &nbsp; Kirim / Ombor</button><small>BOSHQARUV</small><button data-view="reports">▥ &nbsp; Hisobotlar</button>
-</nav><div class="sidefoot">Dorixona boshqaruv tizimi<br>Demo versiya · 1.0</div></aside>
-<div class="main"><header class="topbar"><strong id="pageTitle">Bosh sahifa</strong><span class="user">● Administrator</span></header>
-<main class="content">
-<section class="view active" id="dashboard"><div class="heading"><div><h1>Umumiy ko‘rsatkichlar</h1><div class="muted">Dorixonangiz faoliyatiga umumiy nazar</div></div><button onclick="openMedicine()">＋ Dori qo‘shish</button></div>
-<div class="stats"><div class="card"><div class="statlabel">Dori turlari</div><div class="stat" id="sTypes">0</div><div class="statnote">Katalogdagi mahsulotlar</div></div><div class="card"><div class="statlabel">Ombordagi jami dona</div><div class="stat" id="sQty">0</div><div class="statnote">Mavjud qoldiq</div></div><div class="card"><div class="statlabel">Kam qolgan dorilar</div><div class="stat" id="sLow">0</div><div class="statnote">10 donadan kam</div></div><div class="card"><div class="statlabel">Muddati yaqin</div><div class="stat" id="sExpiry">0</div><div class="statnote">90 kun ichida</div></div></div>
-<div class="panel"><div class="panelhead"><strong>Ombordagi dorilar</strong><button class="secondary smallbtn" onclick="go('medicines')">Barchasini ko‘rish →</button></div><div class="tablewrap"><table><thead><tr><th>Dori nomi</th><th>Kategoriya</th><th>Miqdor</th><th>Narxi</th><th>Yaroqlilik muddati</th><th>Holat</th></tr></thead><tbody id="dashRows"></tbody></table></div></div>
-<div class="notice">Diqqat: bu hozircha sinov versiyasi. Ma’lumotlar faqat ushbu brauzer qurilmasida saqlanadi. Haqiqiy dorixona faoliyati uchun server, ma’lumotlar bazasi, foydalanuvchi rollari va zaxira nusxalari keyingi bosqichda ulanadi.</div></section>
-<section class="view" id="medicines"><div class="heading"><div><h1>Dorilar katalogi</h1><div class="muted">Dori vositalarini qo‘shish va qoldiqni boshqarish</div></div><button onclick="openMedicine()">＋ Yangi dori</button></div><div class="panel"><div class="filters"><input id="search" placeholder="Dori nomi yoki kategoriya bo‘yicha qidirish"><select id="medFilter"><option value="all">Barcha holatlar</option><option value="low">Kam qolgan</option><option value="expiry">Muddati yaqin</option></select></div><div class="tablewrap"><table><thead><tr><th>Nomi</th><th>Kategoriya</th><th>Miqdor</th><th>Narxi (so‘m)</th><th>Yaroqlilik</th><th>Amal</th></tr></thead><tbody id="medRows"></tbody></table></div></div></section>
-<section class="view" id="sales"><div class="heading"><div><h1>Savdo oynasi</h1><div class="muted">Sotuvni qayd etish va ombor qoldig‘ini yangilash</div></div></div><div class="panel"><div class="formgrid"><label>Dori tanlang<select id="saleMedicine"></select></label><label>Sotiladigan miqdor<input id="saleQty" type="number" min="1" value="1"></label><label>To‘lov turi<select id="salePayment"><option>Naqd</option><option>Plastik karta</option><option>Click / Payme</option></select></label></div><div class="actions"><button onclick="makeSale()">Sotuvni amalga oshirish</button></div></div><div class="panel"><div class="panelhead"><strong>Oxirgi sotuvlar</strong></div><div class="tablewrap"><table><thead><tr><th>Sana</th><th>Dori</th><th>Miqdor</th><th>Jami</th><th>To‘lov</th></tr></thead><tbody id="saleRows"></tbody></table></div></div></section>
-<section class="view" id="stock"><div class="heading"><div><h1>Ombor kirimi</h1><div class="muted">Mavjud dori qoldig‘iga yangi mahsulot qo‘shish</div></div></div><div class="panel"><div class="formgrid"><label>Dori tanlang<select id="stockMedicine"></select></label><label>Kirim miqdori<input id="stockQty" type="number" min="1" value="1"></label></div><div class="actions"><button onclick="addStock()">Kirimni saqlash</button></div></div><div class="panel"><strong>Ombor bo‘yicha eslatma</strong><p class="muted">Kirim amalga oshirilganda tanlangan dorining mavjud miqdori oshadi.</p></div></section>
-<section class="view" id="reports"><div class="heading"><div><h1>Hisobotlar</h1><div class="muted">Savdo va ombor bo‘yicha qisqacha ma’lumot</div></div><button class="secondary" onclick="exportData()">CSV yuklab olish</button></div><div class="stats"><div class="card"><div class="statlabel">Jami sotuvlar</div><div class="stat" id="rCount">0</div></div><div class="card"><div class="statlabel">Sotuv summasi</div><div class="stat" id="rSum">0</div><div class="statnote">So‘m</div></div></div><div class="panel"><strong>Hisobot izohi</strong><p class="muted">CSV faylida dorilar ro‘yxati, qoldiq, narx va yaroqlilik muddati bo‘ladi.</p></div></section>
-</main></div></div>
-<div class="modal" id="medModal"><div class="dialog"><h2 id="modalTitle">Yangi dori qo‘shish</h2><div class="formgrid"><label>Dori nomi<input id="mName" placeholder="Masalan: Paratsetamol"></label><label>Kategoriya<input id="mCategory" placeholder="Masalan: Og‘riq qoldiruvchi"></label><label>Miqdor (dona)<input id="mQty" type="number" min="0" value="1"></label><label>Sotuv narxi (so‘m)<input id="mPrice" type="number" min="0" value="0"></label><label>Yaroqlilik muddati<input id="mExpiry" type="date"></label></div><div class="actions"><button class="secondary" onclick="closeMedicine()">Bekor qilish</button><button onclick="saveMedicine()">Saqlash</button></div></div></div>
-<script>
-const STORE='dorixona_web_v1',SALES='dorixona_sales_v1';let editId=null;
-let medicines=JSON.parse(localStorage.getItem(STORE)||'null')||[{id:1,name:'Paratsetamol',category:'Og‘riq qoldiruvchi',qty:120,price:5000,expiry:'2027-08-30'},{id:2,name:'Vitamin C',category:'Vitamin',qty:8,price:12000,expiry:'2027-02-10'},{id:3,name:'Ibuprofen',category:'Yallig‘lanishga qarshi',qty:35,price:9000,expiry:'2028-01-15'}];
-let sales=JSON.parse(localStorage.getItem(SALES)||'[]');const $=id=>document.getElementById(id);
-const money=n=>Number(n).toLocaleString('uz-UZ')+' so‘m',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem(STORE,JSON.stringify(medicines));localStorage.setItem(SALES,JSON.stringify(sales));render()}
-function soonDate(){let d=new Date();d.setDate(d.getDate()+90);return d.toISOString().slice(0,10)}
-function status(m){if(m.qty<10)return '<span class="tag low">Kam qolgan</span>';if(m.expiry<=soonDate())return '<span class="tag exp">Muddati yaqin</span>';return '<span class="tag">Mavjud</span>'}
-function render(){let low=medicines.filter(m=>m.qty<10).length,exp=medicines.filter(m=>m.expiry<=soonDate()).length;$('sTypes').textContent=medicines.length;$('sQty').textContent=medicines.reduce((a,m)=>a+m.qty,0);$('sLow').textContent=low;$('sExpiry').textContent=exp;
-let rows=medicines.map(m=>'<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.category)+'</td><td>'+m.qty+'</td><td>'+money(m.price)+'</td><td>'+m.expiry+'</td><td>'+status(m)+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">Hozircha dori yo‘q</td></tr>';$('dashRows').innerHTML=rows;
-let q=($('search')?.value||'').toLowerCase(),f=$('medFilter')?.value||'all';let list=medicines.filter(m=>(m.name+' '+m.category).toLowerCase().includes(q)).filter(m=>f==='low'?m.qty<10:f==='expiry'?m.expiry<=soonDate():true);
-$('medRows').innerHTML=list.map(m=>'<tr><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.category)+'</td><td>'+m.qty+'</td><td>'+money(m.price)+'</td><td>'+m.expiry+'</td><td><button class="secondary smallbtn" onclick="editMedicine('+m.id+')">Tahrirlash</button> <button class="danger smallbtn" onclick="deleteMedicine('+m.id+')">O‘chirish</button></td></tr>').join('')||'<tr><td colspan="6" class="empty">Dori topilmadi</td></tr>';
-let opts=medicines.map(m=>'<option value="'+m.id+'">'+esc(m.name)+' — '+m.qty+' dona</option>').join('');$('saleMedicine').innerHTML=opts;$('stockMedicine').innerHTML=opts;
-$('saleRows').innerHTML=sales.slice().reverse().map(s=>'<tr><td>'+s.date+'</td><td>'+esc(s.name)+'</td><td>'+s.qty+'</td><td>'+money(s.total)+'</td><td>'+esc(s.payment)+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">Sotuvlar hali mavjud emas</td></tr>';
-$('rCount').textContent=sales.length;$('rSum').textContent=money(sales.reduce((a,s)=>a+s.total,0));
-}
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('pageTitle').textContent=({dashboard:'Bosh sahifa',medicines:'Dorilar katalogi',sales:'Savdo',stock:'Kirim / Ombor',reports:'Hisobotlar'})[id];window.scrollTo(0,0)}
-document.querySelectorAll('.nav button[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
-function openMedicine(){editId=null;$('modalTitle').textContent='Yangi dori qo‘shish';['mName','mCategory'].forEach(id=>$(id).value='');$('mQty').value=1;$('mPrice').value=0;$('mExpiry').value='2027-12-31';$('medModal').classList.add('show')}
-function closeMedicine(){$('medModal').classList.remove('show')}
-function saveMedicine(){let name=$('mName').value.trim(),category=$('mCategory').value.trim()||'Boshqa',qty=Number($('mQty').value),price=Number($('mPrice').value),expiry=$('mExpiry').value;if(!name||!expiry||qty<0||price<0||!Number.isFinite(qty)||!Number.isFinite(price))return alert('Barcha maydonlarni to‘g‘ri to‘ldiring');if(editId){Object.assign(medicines.find(m=>m.id===editId),{name,category,qty,price,expiry})}else medicines.push({id:Date.now(),name,category,qty,price,expiry});closeMedicine();save()}
-function editMedicine(id){let m=medicines.find(x=>x.id===id);if(!m)return;editId=id;$('modalTitle').textContent='Dorini tahrirlash';$('mName').value=m.name;$('mCategory').value=m.category;$('mQty').value=m.qty;$('mPrice').value=m.price;$('mExpiry').value=m.expiry;$('medModal').classList.add('show')}
-function deleteMedicine(id){if(confirm('Ushbu dorini o‘chirmoqchimisiz?')){medicines=medicines.filter(m=>m.id!==id);save()}}
-function makeSale(){let m=medicines.find(x=>x.id===Number($('saleMedicine').value)),qty=Number($('saleQty').value);if(!m||qty<1||!Number.isInteger(qty))return alert('Sotuv miqdorini to‘g‘ri kiriting');if(qty>m.qty)return alert('Omborda yetarli dori yo‘q');m.qty-=qty;sales.push({date:new Date().toLocaleString('uz-UZ'),name:m.name,qty,total:qty*m.price,payment:$('salePayment').value});$('saleQty').value=1;save();alert('Sotuv saqlandi')}
-function addStock(){let m=medicines.find(x=>x.id===Number($('stockMedicine').value)),qty=Number($('stockQty').value);if(!m||qty<1||!Number.isInteger(qty))return alert('Kirim miqdorini to‘g‘ri kiriting');m.qty+=qty;$('stockQty').value=1;save();alert('Ombor kirimi saqlandi')}
-function exportData(){let lines=[['Dori','Kategoriya','Miqdor','Narx','Yaroqlilik'],...medicines.map(m=>[m.name,m.category,m.qty,m.price,m.expiry])];let csv='\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='dorixona-hisobot.csv';a.click();URL.revokeObjectURL(a.href)}
-$('search').addEventListener('input',render);$('medFilter').addEventListener('change',render);render();
-</script></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f5b">
+  <meta name="description" content="Dorixona boshqaruv tizimi — dori katalogi, ombor, savdo va hisobotlar.">
+  <title>Dorixona | Boshqaruv tizimi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Dorixona bosh sahifa"><span class="brand-mark">✚</span><span>Dorixona</span></a>
+      <nav class="navigation" aria-label="Asosiy menyu">
+        <p class="nav-caption">ASOSIY</p>
+        <button class="nav-link active" data-view="dashboard">▦ <span>Bosh sahifa</span></button>
+        <button class="nav-link" data-view="medicines">▤ <span>Dorilar</span></button>
+        <button class="nav-link" data-view="sales">▣ <span>Savdo</span></button>
+        <button class="nav-link" data-view="stock">⇅ <span>Kirim / Ombor</span></button>
+        <p class="nav-caption">BOSHQARUV</p>
+        <button class="nav-link" data-view="reports">▥ <span>Hisobotlar</span></button>
+      </nav>
+      <div class="sidebar-footer">Dorixona boshqaruv tizimi<br>Demo versiya · 1.0</div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <strong id="pageTitle">Bosh sahifa</strong>
+        <span class="user-chip">● Administrator</span>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="dashboard">
+          <div class="page-heading">
+            <div><h1>Umumiy ko‘rsatkichlar</h1><p class="muted">Dorixonangiz faoliyatiga umumiy nazar</p></div>
+            <button class="primary-btn" id="addMedicineTop">＋ Dori qo‘shish</button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><p>Dori turlari</p><strong id="statTypes">0</strong><small>Katalogdagi mahsulotlar</small></article>
+            <article class="stat-card"><p>Ombordagi jami dona</p><strong id="statQuantity">0</strong><small>Mavjud qoldiq</small></article>
+            <article class="stat-card"><p>Kam qolgan dorilar</p><strong id="statLow">0</strong><small>10 donadan kam</small></article>
+            <article class="stat-card"><p>Muddati yaqin</p><strong id="statExpiry">0</strong><small>90 kun ichida</small></article>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><h2>Ombordagi dorilar</h2><button class="light-btn" data-go="medicines">Barchasini ko‘rish →</button></div>
+            <div class="table-scroll"><table><thead><tr><th>Dori nomi</th><th>Kategoriya</th><th>Miqdor</th><th>Narxi</th><th>Yaroqlilik muddati</th><th>Holat</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
+          </section>
+          <p class="demo-warning">Demo eslatma: ma’lumotlar hozircha shu brauzerda saqlanadi. Haqiqiy dorixona uchun server, ma’lumotlar bazasi, xavfsiz login va zaxira nusxalari alohida sozlanishi kerak.</p>
+        </section>
+
+        <section class="view" id="medicines">
+          <div class="page-heading"><div><h1>Dorilar katalogi</h1><p class="muted">Dori vositalarini qo‘shish, tahrirlash va qoldiqni boshqarish</p></div><button class="primary-btn" id="addMedicine">＋ Yangi dori</button></div>
+          <section class="panel">
+            <div class="filters"><input id="medicineSearch" type="search" placeholder="Dori nomi yoki kategoriya bo‘yicha qidirish"><select id="medicineFilter"><option value="all">Barcha holatlar</option><option value="low">Kam qolgan</option><option value="expiry">Muddati yaqin</option></select></div>
+            <div class="table-scroll"><table><thead><tr><th>Nomi</th><th>Kategoriya</th><th>Miqdor</th><th>Narxi (so‘m)</th><th>Yaroqlilik</th><th>Amal</th></tr></thead><tbody id="medicineRows"></tbody></table></div>
+          </section>
+        </section>
+
+        <section class="view" id="sales">
+          <div class="page-heading"><div><h1>Savdo oynasi</h1><p class="muted">Sotuvni qayd etish va ombor qoldig‘ini yangilash</p></div></div>
+          <section class="panel form-panel">
+            <label>Dori tanlang<select id="saleMedicine"></select></label>
+            <label>Sotiladigan miqdor<input id="saleQuantity" type="number" min="1" value="1"></label>
+            <label>To‘lov turi<select id="salePayment"><option>Naqd</option><option>Plastik karta</option><option>Click / Payme</option></select></label>
+            <button class="primary-btn" id="completeSale">Sotuvni amalga oshirish</button>
+          </section>
+          <section class="panel"><div class="panel-heading"><h2>Oxirgi sotuvlar</h2></div><div class="table-scroll"><table><thead><tr><th>Sana</th><th>Dori</th><th>Miqdor</th><th>Jami</th><th>To‘lov</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="stock">
+          <div class="page-heading"><div><h1>Ombor kirimi</h1><p class="muted">Mavjud dori qoldig‘iga yangi mahsulot qo‘shish</p></div></div>
+          <section class="panel form-panel">
+            <label>Dori tanlang<select id="stockMedicine"></select></label>
+            <label>Kirim miqdori<input id="stockQuantity" type="number" min="1" value="1"></label>
+            <button class="primary-btn" id="addStock">Kirimni saqlash</button>
+          </section>
+        </section>
+
+        <section class="view" id="reports">
+          <div class="page-heading"><div><h1>Hisobotlar</h1><p class="muted">Savdo va ombor bo‘yicha qisqacha ma’lumot</p></div><button class="light-btn" id="exportCsv">CSV yuklab olish</button></div>
+          <div class="stats-grid report-stats"><article class="stat-card"><p>Jami sotuvlar</p><strong id="reportCount">0</strong></article><article class="stat-card"><p>Sotuv summasi</p><strong id="reportTotal">0</strong><small>So‘m</small></article></div>
+          <section class="panel"><h2>Hisobot izohi</h2><p class="muted">CSV faylida dorilar ro‘yxati, qoldiq, narx va yaroqlilik muddati bo‘ladi.</p></section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="medicineModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Yangi dori qo‘shish</h2>
+      <form id="medicineForm">
+        <label>Dori nomi<input id="formName" required maxlength="100" placeholder="Masalan: Paratsetamol"></label>
+        <label>Kategoriya<input id="formCategory" maxlength="80" placeholder="Masalan: Og‘riq qoldiruvchi"></label>
+        <label>Miqdor (dona)<input id="formQuantity" type="number" min="0" step="1" required value="1"></label>
+        <label>Sotuv narxi (so‘m)<input id="formPrice" type="number" min="0" step="1" required value="0"></label>
+        <label>Yaroqlilik muddati<input id="formExpiry" type="date" required></label>
+        <div class="modal-actions"><button type="button" class="light-btn" id="cancelModal">Bekor qilish</button><button class="primary-btn" type="submit">Saqlash</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
